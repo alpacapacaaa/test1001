@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	jwt "github.com/dgrijalva/jwt-go"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 )
@@ -32,9 +32,10 @@ func authServiceURL() string {
 func verifyToken(c echo.Context) (string, error) {
 	header := c.Request().Header.Get("Authorization")
 	raw := strings.TrimPrefix(header, "Bearer ")
+	// 서명 알고리즘을 HS256 으로 고정하고 만료(exp) 클레임을 필수로 요구한다
 	token, err := jwt.Parse(raw, func(t *jwt.Token) (interface{}, error) {
 		return jwtSecret(), nil
-	})
+	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}), jwt.WithExpirationRequired())
 	if err != nil || !token.Valid {
 		return "", echo.ErrUnauthorized
 	}
