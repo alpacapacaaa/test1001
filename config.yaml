@@ -1,4 +1,5 @@
 # 애플리케이션 공통 설정
+# 비밀값은 이 파일에 적지 않는다. ${VAR} 는 실행 환경(.env, 시크릿 매니저)에서 주입한다.
 app:
   name: inhack-demo
   env: development
@@ -8,8 +9,8 @@ database:
   port: 5432
   name: inhack
   user: inhack_app
-  password: "8hcTibONFyGnqHZzdBhOACgVx7cB"
+  password: "${DB_PASSWORD}"   # 실행 환경에서 주입
 
 services:
-  api_key: "7d572541135f588432728f7fa12b3b320abde07bab2dbe84"
-  session_key: "ZeSmaZooMHlZiLTk0uuCIkUdFVPYhNjEIe4bcVMC"
+  api_key: "${API_KEY}"
+  session_key: "${SESSION_KEY}"

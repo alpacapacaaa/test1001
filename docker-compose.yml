@@ -5,9 +5,7 @@ services:
       - "8081:8081"
     environment:
       PORT: "8081"
-      JWT_SECRET: "wVz6Rq56Jbfsu9fLMIVsdWEIVgm8meQPnfFotr"
-      DB_PASSWORD: "8hcTibONFyGnqHZzdBhOACgVx7cB"
-      API_KEY: "7d572541135f588432728f7fa12b3b320abde07bab2dbe84"
+      JWT_SECRET: "${JWT_SECRET:?.env 에 JWT_SECRET 을 설정하세요}"
 
   api-service:
     build: ./api-service
@@ -15,7 +13,7 @@ services:
       - "8082:8082"
     environment:
       PORT: "8082"
-      JWT_SECRET: "wVz6Rq56Jbfsu9fLMIVsdWEIVgm8meQPnfFotr"
+      JWT_SECRET: "${JWT_SECRET:?.env 에 JWT_SECRET 을 설정하세요}"
       AUTH_SERVICE_URL: "http://auth-service:8081"
     depends_on:
       - auth-service

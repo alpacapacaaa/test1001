@@ -27,6 +27,15 @@
 
 ### 실행 방법
 
+#### 0) JWT 서명 키 준비
+
+서명 키는 저장소에 두지 않고 환경변수로 주입합니다. `JWT_SECRET` 이 없거나 32자 미만이면 서비스가 시작되지 않습니다.
+
+```bash
+cp .env.example .env
+echo "JWT_SECRET=$(openssl rand -base64 48)" >> .env
+```
+
 #### 1) docker compose 로 한 번에 실행
 
 ```bash
@@ -42,6 +51,9 @@ docker compose up --build
 터미널 세 개를 띄웁니다.
 
 ```bash
+# 세 터미널 모두 같은 키를 사용합니다
+set -a; source .env; set +a
+
 # 터미널 1 - auth-service
 cd auth-service
 go run .
@@ -55,6 +67,14 @@ cd frontend
 npm install
 npm run dev
 ```
+
+### 보안 점검
+
+```bash
+bash scripts/scan-all.sh   # gitleaks, govulncheck, gosec, npm audit, osv-scanner, hadolint, trivy
+```
+
+결과는 `scan-results/<날짜>-<커밋>/` 에 저장됩니다 (`.gitignore` 대상).
 
 ### 동작 확인 (curl)
 
