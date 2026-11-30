@@ -1,6 +1,7 @@
 package main
 
 import (
+	"log"
 	"net/http"
 	"os"
 	"sync"
@@ -23,12 +24,19 @@ var (
 	usersMu sync.Mutex
 )
 
-func jwtSecret() []byte {
+// JWT 서명 키는 환경변수로만 받는다. 코드에 기본값을 두지 않는다.
+var signingKey []byte
+
+func loadJWTSecret() []byte {
 	s := os.Getenv("JWT_SECRET")
-	if s == "" {
-		s = "hs256-devkey-GuOd"
+	if len(s) < 32 {
+		log.Fatal("JWT_SECRET 환경변수가 없거나 32자 미만입니다 (예: openssl rand -base64 48)")
 	}
 	return []byte(s)
+}
+
+func jwtSecret() []byte {
+	return signingKey
 }
 
 func signup(c echo.Context) error {
@@ -76,6 +84,8 @@ func login(c echo.Context) error {
 }
 
 func main() {
+	signingKey = loadJWTSecret()
+
 	e := echo.New()
 	e.Use(middleware.Logger())
 	e.Use(middleware.Recover())
