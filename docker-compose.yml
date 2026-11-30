@@ -19,12 +19,14 @@ services:
       - auth-service
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      # VITE_* 는 빌드 시점에 번들에 들어가므로 build args 로 넘긴다
+      args:
+        VITE_AUTH_URL: "http://localhost:8081"
+        VITE_API_URL: "http://localhost:8082"
     ports:
       - "5173:5173"
-    environment:
-      VITE_AUTH_URL: "http://localhost:8081"
-      VITE_API_URL: "http://localhost:8082"
     depends_on:
       - auth-service
       - api-service
